@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI - Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 PlantCare AI</h1>
+        <p>Smart Plant Disease Detection</p>
+    </header>
+
+    <main class="container">
+        <h2>Detect Plant Diseases</h2>
+        <p>Upload a clear picture of a plant leaf to identify possible diseases.</p>
+
+        <div class="upload-box">
+            <input type="file" id="imageInput" accept="image/*">
+
+            <div id="previewContainer">
+                <img id="preview" alt="Selected leaf preview">
+            </div>
+
+            <button id="predictBtn">Detect Disease</button>
+        </div>
+
+        <div id="loading">Analyzing your plant image...</div>
+
+        <div id="result">
+            <h3>Prediction Result</h3>
+
+            <p id="status"></p>
+            <p id="disease"></p>
+            <p id="confidence"></p>
+
+            <div class="confidence-bar">
+                <div id="confidenceFill"></div>
+            </div>
+            <p id="description"></p>
+
+            <h4>What should you do?</h4>
+            <ul id="actions"></ul>
+
+            <h4>Prevention Tips</h4>
+            <ul id="prevention"></ul>
+
+            <h4>Other possibilities</h4>
+            <ul id="topPredictions"></ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>PlantCare AI | AI-powered Plant Disease Detection</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

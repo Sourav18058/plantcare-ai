@@ -1,0 +1,241 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f8f4;
+    color: #243b2b;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #14532d, #21834a);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    color: #e0f2e5;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(30, 80, 45, 0.08);
+}
+
+.container h2 {
+    color: #176b3a;
+    font-size: 27px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.container > p {
+    color: #718078;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* UPLOAD AREA */
+.upload-box {
+    margin-top: 30px;
+    padding: 35px 25px;
+    border: 2px dashed #78aa83;
+    border-radius: 16px;
+    background: #f6fbf6;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #21834a;
+    background: #eff8f0;
+}
+
+input[type="file"] {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid #d5e5d8;
+    border-radius: 8px;
+    background: white;
+}
+
+/* IMAGE PREVIEW */
+#previewContainer {
+    display: none;
+    margin: 20px 0;
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 14px;
+    border: 3px solid #e1eee3;
+    object-fit: contain;
+}
+
+/* BUTTON */
+button {
+    background: linear-gradient(135deg, #21834a, #14532d);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(33, 131, 74, 0.25);
+}
+
+button:disabled {
+    background: #91a99a;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* LOADING */
+#loading {
+    display: none;
+    margin-top: 25px;
+    color: #176b3a;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* RESULT CARD */
+#result {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #f5faf5;
+    border: 1px solid #dcebdd;
+    border-radius: 16px;
+    text-align: left;
+}
+
+#result h3 {
+    color: #176b3a;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#result h4 {
+    color: #176b3a;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+#result p {
+    margin: 12px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #fff3d6;
+    color: #8a5b00;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* RESULT LISTS */
+#actions,
+#prevention,
+#topPredictions {
+    margin-left: 22px;
+    line-height: 1.9;
+}
+
+#actions li,
+#prevention li,
+#topPredictions li {
+    padding-left: 4px;
+    margin-bottom: 5px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #718078;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    header {
+        padding: 27px 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+        padding: 22px;
+    }
+
+    .container h2 {
+        font-size: 23px;
+    }
+
+    .upload-box {
+        padding: 22px 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #result {
+        padding: 18px;
+    }
+}
+.confidence-bar {
+    width: 100%;
+    height: 12px;
+    background: #dfe9e0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+}
+
+#confidenceFill {
+    width: 0%;
+    height: 100%;
+    background: #21834a;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
