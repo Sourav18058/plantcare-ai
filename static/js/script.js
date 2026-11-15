@@ -76,7 +76,23 @@ predictBtn.addEventListener("click", async function () {
             body: formData
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        console.log("Server status:", response.status);
+        console.log("Server response:", responseText);
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                "Server returned an invalid response. HTTP Status: "
+                + response.status
+                + ". Response: "
+                + (responseText || "Empty response")
+            );
+        }
 
         if (!response.ok) {
             throw new Error(data.error || "Prediction failed.");
