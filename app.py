@@ -245,15 +245,17 @@ def predict():
 
         image = image.resize((224, 224))
 
-        image_array = np.array(image) / 255.0
+        image_array = np.array(image, dtype=np.float32) / 255.0
 
         image_array = np.expand_dims(image_array, axis=0)
 
         print("PREDICTION STARTED", flush=True)
 
-        predictions = model.predict(image_array, verbose=0)
+        # Run inference directly instead of using model.predict()
+        predictions = model(image_array, training=False).numpy()
 
         print("PREDICTION COMPLETED", flush=True)
+
 
         predicted_index = int(np.argmax(predictions[0]))
 
