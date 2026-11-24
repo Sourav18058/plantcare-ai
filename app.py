@@ -256,7 +256,11 @@ def predict():
         image_array = np.expand_dims(image_array, axis=0)
 
         # Predict disease
-        predictions = model.predict(image_array, verbose=0)
+        print("PREDICTION STARTED", flush=True)
+
+        predictions = model.predict(processed_image)
+
+        print("PREDICTION COMPLETED", flush=True)
 
         predicted_index = int(np.argmax(predictions[0]))
 
