@@ -1,4 +1,5 @@
 
+from email.mime import image
 import os
 import json
 from io import BytesIO
@@ -240,25 +241,17 @@ def predict():
         return jsonify({"error": "Please select an image"}), 400
 
     try:
-        # Read uploaded image
         image = Image.open(BytesIO(file.read())).convert("RGB")
 
-        # Resize image to 224 x 224
-        image = image.resize((IMG_SIZE, IMG_SIZE))
+        image = image.resize((224, 224))
 
-        # Convert image into NumPy array
-        image_array = np.array(image, dtype=np.float32)
+        image_array = np.array(image) / 255.0
 
-        # Normalize pixel values between 0 and 1
-        image_array = image_array / 255.0
-
-        # Add batch dimension
         image_array = np.expand_dims(image_array, axis=0)
 
-        # Predict disease
         print("PREDICTION STARTED", flush=True)
 
-        predictions = model.predict(processed_image)
+        predictions = model.predict(image_array, verbose=0)
 
         print("PREDICTION COMPLETED", flush=True)
 
